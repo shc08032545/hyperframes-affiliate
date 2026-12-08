@@ -6,7 +6,7 @@
 
 ## 🔒 1. ระบบตัวละครประจำช่อง + Product Reference Lock (หัวใจของระบบ)
 
-1. **ตัวละครหลัก 1 คนคงที่ทุกคลิป:** ค่าเริ่มต้นคือ **`CHAR-HOST-01` ("นนท์ / Non")** เก็บ Reference Sheet ไว้ที่ `characters/host_01_non/char_sheet_16x9.jpg` และล็อกไว้ใน `characters/character_registry.json`
+1. **ตัวละครหลัก 1 คนคงที่ทุกคลิป:** ค่าเริ่มต้นคือ **`CHAR-HOST-01` ("นนท์ / Non")** เก็บ Reference Sheet ไว้ที่ `characters/host_01/char_sheet_16x9.jpg` และล็อกไว้ใน `characters/character_registry.json`
 2. **ทุกครั้งที่รับรูปสินค้าใหม่จากผู้ใช้:**
    - **บังคับแนบทั้ง 2 ภาพคู่กัน** ใน `generate_image(ImagePaths=[char_sheet, real_product_photo])` เพื่อเจนฉาก 9:16 ของตัวละคร `CHAR-HOST-01` กำลัง **ใส่จริง / ถือจริง / ใช้งานจริง** กับสินค้าต้นฉบับ (ห้ามแต่งสี/ทรง/โลโก้/ฉลากสินค้าเพี้ยนจากรูปจริงเด็ดขาด!)
    - **ชุดภาพมาตรฐานต่อแคมเปญ 30 วิ (4–6 ฉาก 9:16):**

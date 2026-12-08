@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>ZENOX กางเกงคาร์โก้ขายาว ซื้อ 1 แถม 1</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+
+@font-face {
+  font-family: 'Prompt';
+  src: url('assets/fonts/Prompt-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Prompt';
+  src: url('assets/fonts/Prompt-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Prompt';
+  src: url('assets/fonts/Prompt-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #06090F;
+  font-family: 'Prompt', sans-serif;
+  color: #F8FAFC;
+}
+#root, #stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #06090F;
+}
+#cam-rig {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  transform-origin: 540px 960px;
+}
+#bg-master {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  object-fit: cover;
+  z-index: 1;
+}
+#bg-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,9,16,0.52) 0%, rgba(5,9,16,0.12) 24%, rgba(5,9,16,0.12) 60%, rgba(5,9,16,0.84) 100%),
+    radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.58) 100%);
+}
+
+/* ============================================================================
+   UNIFIED CHANNEL SIGNATURE SUBTITLES (EP.21+ LOCKED STANDARD)
+   - HARD-LOCKED at bottom: 355px across 100% of frames (ZERO jumping!)
+   - 100% BOX-FREE & BORDERLESS (NO background, NO border, NO pill!)
+   - Crisp heavy black stroke (-webkit-text-stroke: 11px) + deep drop shadow
+   - Word-by-word kinetic illumination (.sub-tok -> .sub-tok.on + gold .acc)
+   ============================================================================ */
+#sub-wrap {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: 355px;
+  z-index: 50;
+  text-align: center;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+}
+#sub-line {
+  display: inline-block;
+  max-width: 992px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.30;
+  color: #FFFDF8;
+  background: transparent;
+  border: none;
+  -webkit-text-stroke: 11px rgba(4, 6, 12, 0.96);
+  paint-order: stroke fill;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.98);
+}
+.sub-tok {
+  display: inline-block;
+  margin: 0 9px;
+  opacity: 0.42;
+}
+.sub-tok.on {
+  opacity: 1;
+}
+.sub-tok.acc {
+  color: #FACC15;
+}
+
+/* News Agency Paper Dossier (.dossier + mandatory news masthead + yellow .hl-bar) */
+.dossier {
+  position: absolute;
+  width: 840px;
+  left: 120px;
+  background: #F4EFE4;
+  color: #111827;
+  border-radius: 10px;
+  padding: 26px 32px 24px 32px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.72), 0 0 0 2px rgba(255,255,255,0.22);
+  border-top: 10px solid #B91C1C;
+  visibility: hidden;
+  opacity: 0;
+}
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #D6CFC2;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.dossier-src { font-size: 24px; font-weight: 800; color: #991B1B; }
+.dossier-date { font-size: 21px; font-weight: 700; color: #4B5563; background: #E7E0D3; padding: 4px 14px; border-radius: 6px; }
+.dossier-title { font-size: 38px; font-weight: 800; line-height: 1.28; color: #0F172A; margin-bottom: 12px; }
+.dossier-body { font-size: 27px; font-weight: 600; line-height: 1.42; color: #1F2937; }
+.hl-wrap { position: relative; display: inline-block; padding: 0 6px; }
+.hl-bar { position: absolute; left: 0; right: 0; bottom: 2px; height: 78%; background: #FACC15; mix-blend-mode: multiply; z-index: 2; transform-origin: left center; transform: scaleX(0); }
+.hl-text { position: relative; z-index: 1; }
+.stamp-red {
+  position: absolute;
+  right: 26px;
+  bottom: -18px;
+  border: 6px solid #DC2626;
+  color: #DC2626;
+  font-size: 34px;
+  font-weight: 800;
+  padding: 6px 20px;
+  border-radius: 8px;
+  transform: rotate(-9deg) scale(2.2);
+  opacity: 0;
+  background: rgba(244,239,228,0.88);
+}
+
+/* Boiled Polaroid Cutout + Masking Tape + Mandatory .src-credit */
+.polaroid {
+  position: absolute;
+  background: #F8F5EE;
+  padding: 14px 14px 48px 14px;
+  border-radius: 6px;
+  box-shadow: 0 22px 48px rgba(0,0,0,0.75);
+  visibility: hidden;
+  opacity: 0;
+}
+.polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.polaroid .tape {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 136px;
+  height: 36px;
+  margin-left: -68px;
+  background: rgba(245, 224, 152, 0.86);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+}
+.polaroid .pol-cap { position: absolute; left: 16px; right: 16px; bottom: 10px; font-size: 22px; font-weight: 800; color: #111827; text-align: center; }
+.src-credit {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  background: rgba(8,13,22,0.84);
+  color: #FDE68A;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(253,230,138,0.45);
+}
+
+/* Impact Strobe 126px, Stat Card, X-Ray Scan, Bar Chart, Film Burn */
+.stat-card {
+  position: absolute;
+  left: 110px;
+  width: 860px;
+  background: rgba(9, 15, 26, 0.92);
+  border: 3px solid #F59E0B;
+  border-left: 12px solid #EF4444;
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.78);
+  visibility: hidden;
+  opacity: 0;
+}
+.stat-kicker { font-size: 26px; font-weight: 700; color: #FCA5A5; margin-bottom: 6px; }
+.stat-num { font-size: 108px; font-weight: 800; line-height: 1.05; color: #FFD166; }
+.stat-sub { font-size: 28px; font-weight: 700; color: #F1F5F9; margin-top: 8px; }
+.bar-row { margin-top: 18px; text-align: left; }
+.bar-head { display: flex; justify-content: space-between; font-size: 25px; font-weight: 700; color: #F8FAFC; margin-bottom: 8px; }
+.bar-track { width: 100%; height: 28px; background: rgba(30,41,59,0.92); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; border-radius: 999px; }
+.xray-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, transparent, #38BDF8, #FFFFFF, #38BDF8, transparent);
+  box-shadow: 0 0 26px #38BDF8, 0 0 55px #0284C7;
+  z-index: 21;
+  visibility: hidden;
+  opacity: 0;
+}
+.impact-strobe {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 16, 0.92);
+  padding: 0 48px 340px 48px;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+}
+.strobe-kicker { background: #DC2626; color: #FFFFFF; font-size: 34px; font-weight: 800; padding: 10px 28px; border-radius: 10px; margin-bottom: 24px; }
+.strobe-big { font-size: 126px; font-weight: 800; line-height: 1.08; color: #FFD166; text-shadow: 0 10px 34px rgba(220,38,38,0.65); }
+.strobe-sub { font-size: 42px; font-weight: 700; color: #FFFFFF; margin-top: 18px; }
+#film-burn {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #FFF7ED 0%, #FB923C 32%, #DC2626 68%, rgba(0,0,0,0) 100%);
+  mix-blend-mode: screen;
+}
+
+
+/* === AFF.01 COMMERCIAL MOTION INFOGRAPHIC LAYERS (ZERO backdrop-filter, ZERO transition!) === */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle top brand emblem inside safe visual frame (NOT a floating HUD pill!) */
+.brand-mark {
+  position: absolute;
+  top: 78px;
+  left: 305px;
+  transform: translateX(-50%);
+  width: 112px;
+  height: auto;
+  opacity: 0.94;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.85));
+}
+
+/* === SCENE 1: HOOK (0 -> t1) — Real Model Lookbook + Kinetic 1+1 Stamp === */
+.hook-card {
+  position: absolute;
+  top: 235px;
+  left: 72px;
+  width: 470px;
+  height: 920px;
+  background: #F8F5EE;
+  padding: 14px 14px 54px 14px;
+  border-radius: 14px;
+  box-shadow: 0 28px 64px rgba(0,0,0,0.82);
+  transform: rotate(-2.5deg);
+}
+.hook-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.hook-card-cap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+}
+.hook-black-cut {
+  position: absolute;
+  top: 320px;
+  right: 26px;
+  width: 505px;
+  height: auto;
+  filter: drop-shadow(0 28px 46px rgba(0,0,0,0.92));
+}
+.promo-burst {
+  position: absolute;
+  top: 168px;
+  right: 54px;
+  width: 460px;
+  background: #DC2626;
+  border: 5px solid #FFFDF8;
+  border-radius: 22px;
+  padding: 16px 22px;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0,0,0,0.85);
+  transform: rotate(3deg);
+}
+.promo-burst-kicker {
+  font-size: 28px;
+  font-weight: 800;
+  color: #FEF08A;
+  letter-spacing: 1px;
+}
+.promo-burst-big {
+  font-size: 74px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 6px 14px rgba(0,0,0,0.45);
+}
+.promo-burst-sub {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFDF8;
+  background: #991B1B;
+  border-radius: 10px;
+  padding: 4px 12px;
+  display: inline-block;
+}
+.hook-badge-strip {
+  position: absolute;
+  top: 1200px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.h-chip {
+  flex: 1;
+  background: rgba(12, 18, 30, 0.92);
+  border: 2px solid rgba(250, 204, 21, 0.65);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #FFFDF8;
+}
+.h-chip span { color: #FACC15; }
+
+/* === SCENE 2: 3-COLOR LINEUP REVEAL (t1 -> t2) === */
+.s2-head {
+  position: absolute;
+  top: 155px;
+  left: 60px;
+  right: 60px;
+  text-align: center;
+}
+.s2-kicker {
+  display: inline-block;
+  background: #FACC15;
+  color: #0F172A;
+  font-size: 30px;
+  font-weight: 800;
+  padding: 8px 28px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.s2-title {
+  font-size: 64px;
+  font-weight: 800;
+  color: #FFFDF8;
+  -webkit-text-stroke: 8px rgba(4,6,12,0.92);
+  paint-order: stroke fill;
+}
+.s2-lineup {
+  position: absolute;
+  top: 345px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 780px;
+  height: auto;
+  filter: drop-shadow(0 30px 55px rgba(0,0,0,0.9));
+}
+.swatch-row {
+  position: absolute;
+  top: 1215px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.swatch-card {
+  flex: 1;
+  background: rgba(10, 15, 25, 0.92);
+  border: 3px solid rgba(148, 163, 184, 0.45);
+  border-radius: 18px;
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.swatch-card.active {
+  border-color: #FACC15;
+  background: rgba(30, 41, 59, 0.96);
+}
+.swatch-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  flex-shrink: 0;
+}
+.swatch-name {
+  font-size: 30px;
+  font-weight: 800;
+  color: #FFFDF8;
+}
+
+/* === SCENE 3: X-RAY TECHNICAL FEATURE BREAKDOWN (t2 -> t5) === */
+.s3-title-bar {
+  position: absolute;
+  top: 145px;
+  left: 60px;
+  right: 60px;
+  text-align: center;
+}
+.s3-kicker {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.16);
+  border: 2px solid #FACC15;
+  color: #FACC15;
+  font-size: 26px;
+  font-weight: 800;
+  padding: 6px 24px;
+  border-radius: 999px;
+}
+.s3-main-title {
+  margin-top: 8px;
+  font-size: 54px;
+  font-weight: 800;
+  color: #FFFDF8;
+  -webkit-text-stroke: 7px rgba(4,6,12,0.92);
+  paint-order: stroke fill;
+}
+.xray-pants {
+  position: absolute;
+  top: 300px;
+  left: 55px;
+  width: 530px;
+  height: auto;
+  filter: drop-shadow(0 28px 50px rgba(0,0,0,0.92));
+  z-index: 12;
+}
+.xray-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 14;
+}
+.loupe-box {
+  position: absolute;
+  right: 52px;
+  width: 420px;
+  background: rgba(9, 14, 24, 0.95);
+  border: 3px solid #FACC15;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.85);
+  z-index: 15;
+  visibility: hidden;
+  opacity: 0;
+}
+.loupe-img-wrap {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 14px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #FACC15;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.75);
+}
+.loupe-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loupe-num {
+  display: inline-block;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.loupe-head {
+  font-size: 34px;
+  font-weight: 800;
+  color: #FACC15;
+  line-height: 1.22;
+}
+.loupe-desc {
+  margin-top: 6px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #E2E8F0;
+  line-height: 1.32;
+}
+
+/* === SCENE 4: SIZE SPECTRUM M -> 5XL + FIT LOOKBOOK (t5 -> t6) === */
+.size-stage {
+  position: absolute;
+  top: 170px;
+  left: 56px;
+  right: 56px;
+}
+.size-banner {
+  background: rgba(10, 16, 28, 0.94);
+  border: 3px solid #FACC15;
+  border-radius: 24px;
+  padding: 28px 28px 30px 28px;
+  text-align: center;
+  box-shadow: 0 24px 56px rgba(0,0,0,0.85);
+}
+.size-kicker {
+  font-size: 30px;
+  font-weight: 800;
+  color: #FCA5A5;
+}
+.size-big {
+  font-size: 98px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #FACC15;
+  margin: 4px 0 18px 0;
+}
+.size-pills {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sz-pill {
+  flex: 1;
+  padding: 14px 4px;
+  border-radius: 12px;
+  background: #1E293B;
+  border: 2px solid #475569;
+  font-size: 30px;
+  font-weight: 800;
+  color: #CBD5E1;
+}
+.sz-pill.lit {
+  background: #FACC15;
+  border-color: #FFFDF8;
+  color: #0F172A;
+}
+.size-meter-track {
+  width: 100%;
+  height: 22px;
+  background: #1E293B;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.size-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38BDF8 0%, #FACC15 65%, #EF4444 100%);
+  border-radius: 999px;
+}
+.fit-split {
+  position: absolute;
+  top: 640px;
+  left: 56px;
+  right: 56px;
+  height: 690px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.fit-model-frame {
+  width: 440px;
+  height: 670px;
+  background: #F8F5EE;
+  padding: 12px 12px 48px 12px;
+  border-radius: 14px;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.82);
+  flex-shrink: 0;
+  position: relative;
+}
+.fit-model-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.fit-cap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.fit-points {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fit-point-card {
+  background: rgba(12, 18, 30, 0.94);
+  border-left: 10px solid #FACC15;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+}
+.fp-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #FACC15;
+}
+.fp-sub {
+  margin-top: 4px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+
+/* === SCENE 5: 1+1 HERO FINALE + BASKET CTA (t6 -> end) === */
+.hero-header {
+  position: absolute;
+  top: 145px;
+  left: 50px;
+  right: 50px;
+  text-align: center;
+}
+.hero-logo {
+  width: 108px;
+  height: auto;
+  margin-bottom: 10px;
+}
+.hero-offer {
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1.04;
+  color: #FACC15;
+  -webkit-text-stroke: 12px rgba(4,6,12,0.96);
+  paint-order: stroke fill;
+}
+.hero-sub {
+  margin-top: 6px;
+  font-size: 38px;
+  font-weight: 800;
+  color: #FFFDF8;
+  -webkit-text-stroke: 6px rgba(4,6,12,0.95);
+  paint-order: stroke fill;
+}
+.hero-pants-group {
+  position: absolute;
+  top: 405px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 920px;
+  height: 700px;
+}
+.hero-pants-left {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 390px;
+  height: auto;
+  filter: drop-shadow(0 28px 46px rgba(0,0,0,0.9));
+}
+.hero-pants-right {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  width: 590px;
+  height: auto;
+  filter: drop-shadow(0 28px 46px rgba(0,0,0,0.9));
+}
+.hero-checks {
+  position: absolute;
+  top: 1125px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hero-chk {
+  flex: 1;
+  background: rgba(10, 15, 26, 0.94);
+  border: 2px solid #FACC15;
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFDF8;
+}
+.hero-chk b { color: #FACC15; }
+.cta-pill {
+  position: absolute;
+  top: 1235px;
+  left: 80px;
+  right: 80px;
+  background: linear-gradient(90deg, #DC2626 0%, #EA580C 100%);
+  border: 4px solid #FFFDF8;
+  border-radius: 999px;
+  padding: 18px 28px;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  color: #FFFFFF;
+  box-shadow: 0 20px 44px rgba(220, 38, 38, 0.65);
+}
+
+  </style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.805" data-width="1080" data-height="1920">
+  <audio id="master-audio" src="assets/audio/master_aff01.wav" data-start="0" data-duration="28.805" preload="auto"></audio>
+  <div id="stage">
+    <div id="cam-rig">
+      <video id="bg-master" src="assets/bg/bg_master.mp4" data-start="0" data-duration="28.805" muted playsinline preload="auto"></video>
+      <div id="bg-vignette"></div>
+
+      <!-- SCENE 1: HOOK — ซื้อ 1 แถม 1! (0 -> 3.78s) -->
+      <div id="scene-1" class="scene-layer">
+        <img class="brand-mark" src="assets/product/zenox_logo_white.png" alt="โลโก้สินค้า" />
+        <div id="s1-model" class="hook-card">
+          <img src="assets/product/model_grey_panel.jpg" alt="ทรงกางเกงคาร์โก้จริง" />
+          <div class="hook-card-cap">ทรงเกาหลี • ผ้าดีตรงปก</div>
+        </div>
+        <img id="s1-black" class="hook-black-cut" src="assets/product/black_pants_cutout.png" alt="กางเกงคาร์โก้สีดำ" />
+        <div id="s1-promo" class="promo-burst">
+          <div class="promo-burst-kicker">โปรคุ้มสุด • กางเกงคาร์โก้</div>
+          <div class="promo-burst-big">ซื้อ 1 แถม 1</div>
+          <div class="promo-burst-sub">ได้ไปเลย 2 ตัวเต็ม!</div>
+        </div>
+        <div id="s1-chips" class="hook-badge-strip">
+          <div class="h-chip"><span>3 สี</span> ยอดฮิต</div>
+          <div class="h-chip">ไซส์ <span>M–5XL</span></div>
+          <div class="h-chip"><span>ขาจั๊ม</span> เอวยืด</div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: 3-COLOR LINEUP REVEAL (3.78s -> 9.30s) -->
+      <div id="scene-2" class="scene-layer">
+        <div id="s2-head" class="s2-head">
+          <div class="s2-kicker">เลือกสลับใส่ได้ครบ 3 สีฮิต</div>
+          <div class="s2-title">ดำ • เขียวขี้ม้า • เทาเข้ม</div>
+        </div>
+        <img id="s2-lineup" class="s2-lineup" src="assets/product/three_colors_cutout.png" alt="ครบ 3 สีจริง" />
+        <div class="swatch-row">
+          <div id="sw-0" class="swatch-card"><div class="swatch-dot" style="background:#18181B;"></div><div class="swatch-name">สีดำ</div></div>
+          <div id="sw-1" class="swatch-card"><div class="swatch-dot" style="background:#4E654B;"></div><div class="swatch-name">เขียวขี้ม้า</div></div>
+          <div id="sw-2" class="swatch-card"><div class="swatch-dot" style="background:#56585D;"></div><div class="swatch-name">เทาเข้ม</div></div>
+        </div>
+      </div>
+
+      <!-- SCENE 3: ANIMATED SVG TECHNICAL CALLOUT BREAKDOWN (9.30s -> 20.40s) -->
+      <div id="scene-3" class="scene-layer">
+        <div id="s3-bar" class="s3-title-bar">
+          <div class="s3-kicker">ซูมจุดเด่นจากสินค้าจริง</div>
+          <div id="s3-heading" class="s3-main-title">1. เอวยางยืด + เชือกรูด</div>
+        </div>
+        <img id="s3-pants" class="xray-pants" src="assets/product/black_pants_cutout.png" alt="กางเกงคาร์โก้สีดำ" />
+        <div id="xray-scan" class="xray-bar" style="top:320px;"></div>
+
+        <!-- Precision SVG Leader Lines & Target Reticles -->
+        <svg class="xray-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <!-- Point 1: Waist (x=315, y=385) -> Loupe 1 (x=608, y=475) -->
+          <g id="svg-p1" opacity="0">
+            <circle cx="315" cy="385" r="24" fill="rgba(250,204,21,0.22)" stroke="#FACC15" stroke-width="5"/>
+            <circle cx="315" cy="385" r="8" fill="#FACC15"/>
+            <path id="path-p1" d="M 339 385 L 495 385 L 608 465" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="380" stroke-dashoffset="380"/>
+          </g>
+          <!-- Point 2: Cargo Flap Pocket (x=485, y=775) -> Loupe 2 (x=608, y=695) -->
+          <g id="svg-p2" opacity="0">
+            <circle cx="485" cy="775" r="26" fill="rgba(250,204,21,0.22)" stroke="#FACC15" stroke-width="5"/>
+            <circle cx="485" cy="775" r="8" fill="#FACC15"/>
+            <path id="path-p2" d="M 511 775 L 555 775 L 608 720" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="220" stroke-dashoffset="220"/>
+          </g>
+          <!-- Point 3: Elastic Jogger Cuff (x=462, y=1265) -> Loupe 3 (x=608, y=970) -->
+          <g id="svg-p3" opacity="0">
+            <circle cx="462" cy="1265" r="24" fill="rgba(250,204,21,0.22)" stroke="#FACC15" stroke-width="5"/>
+            <circle cx="462" cy="1265" r="8" fill="#FACC15"/>
+            <path id="path-p3" d="M 486 1265 L 555 1265 L 608 1060" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="350" stroke-dashoffset="350"/>
+          </g>
+        </svg>
+
+        <!-- Real Macro Loupe Cards -->
+        <div id="loupe-1" class="loupe-box" style="top:365px;">
+          <div class="loupe-img-wrap"><img src="assets/product/detail_waist.jpg" alt="ซูมเอวยางยืดเชือกรูด" /></div>
+          <div class="loupe-num">จุดเด่นที่ 1</div>
+          <div class="loupe-head">เอวยางยืด + เชือกรูด</div>
+          <div class="loupe-desc">ปรับกระชับง่าย ใส่สบายไม่อึดอัด</div>
+        </div>
+        <div id="loupe-2" class="loupe-box" style="top:540px;">
+          <div class="loupe-img-wrap"><img src="assets/product/detail_pocket.jpg" alt="ซูมกระเป๋าข้างคาร์โก้" /></div>
+          <div class="loupe-num">จุดเด่นที่ 2</div>
+          <div class="loupe-head">กระเป๋าหลายช่อง</div>
+          <div class="loupe-desc">ช่องซิปด้านบน + ฝาปิดใหญ่จุของจริง</div>
+        </div>
+        <div id="loupe-3" class="loupe-box" style="top:730px;">
+          <div class="loupe-img-wrap"><img src="assets/product/detail_cuff.jpg" alt="ซูมปลายขาจั๊ม" /></div>
+          <div class="loupe-num">จุดเด่นที่ 3</div>
+          <div class="loupe-head">ปลายขาจั๊มเข้าข้อ</div>
+          <div class="loupe-desc">ใส่คู่ผ้าใบขึ้นทรงเกาหลี ไม่กองข้อเท้า</div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: SIZE SPECTRUM M -> 5XL (20.40s -> 23.88s) -->
+      <div id="scene-4" class="scene-layer">
+        <div id="s4-banner" class="size-stage">
+          <div class="size-banner">
+            <div class="size-kicker">ไซส์ใหญ่ครบทุกหุ่น ไม่ต้องกลัวคับ</div>
+            <div class="size-big">M – 5XL</div>
+            <div class="size-pills">
+              <div id="sz-0" class="sz-pill">M</div>
+              <div id="sz-1" class="sz-pill">L</div>
+              <div id="sz-2" class="sz-pill">XL</div>
+              <div id="sz-3" class="sz-pill">2XL</div>
+              <div id="sz-4" class="sz-pill">3XL</div>
+              <div id="sz-5" class="sz-pill">4XL</div>
+              <div id="sz-6" class="sz-pill">5XL</div>
+            </div>
+            <div class="size-meter-track"><div id="sz-bar" class="size-meter-fill"></div></div>
+          </div>
+        </div>
+        <div id="s4-split" class="fit-split">
+          <div class="fit-model-frame">
+            <img src="assets/product/model_grey_panel.jpg" alt="ใส่จริงทรงเกาหลี" />
+            <div class="fit-cap">ใส่จริงสวยตรงปก</div>
+          </div>
+          <div class="fit-points">
+            <div id="fp-1" class="fit-point-card">
+              <div class="fp-title">ไซส์ใหญ่ถึง 5XL</div>
+              <div class="fp-sub">รองรับตั้งแต่หุ่นมาตรฐานถึงไซส์ใหญ่</div>
+            </div>
+            <div id="fp-2" class="fit-point-card">
+              <div class="fp-title">ผ้าดีตรงปก</div>
+              <div class="fp-sub">ทรงสวย ใส่เที่ยวหรือใส่ทำงานก็ดูดี</div>
+            </div>
+            <div id="fp-3" class="fit-point-card">
+              <div class="fp-title">สไตล์เกาหลีแท้</div>
+              <div class="fp-sub">คล่องตัว ลุคสตรีทเท่แบบไม่ต้องแต่งเยอะ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5: 1+1 HERO FINALE + CLEAN CTA (23.88s -> 28.80s) -->
+      <div id="scene-5" class="scene-layer">
+        <div id="s5-head" class="hero-header">
+          <img class="hero-logo" src="assets/product/zenox_logo_white.png" alt="โลโก้แบรนด์" />
+          <div class="hero-offer">ซื้อ 1 แถม 1</div>
+          <div class="hero-sub">กางเกงคาร์โก้ขายาว ขาจั๊ม เอวยืด</div>
+        </div>
+        <div id="s5-pants" class="hero-pants-group">
+          <img class="hero-pants-right" src="assets/product/three_colors_cutout.png" alt="ครบ 3 สี" />
+          <img class="hero-pants-left" src="assets/product/black_pants_cutout.png" alt="สีดำ" />
+        </div>
+        <div id="s5-checks" class="hero-checks">
+          <div class="hero-chk"><b>✓</b> ไซส์ M–5XL</div>
+          <div class="hero-chk"><b>✓</b> ครบ 3 สี</div>
+          <div class="hero-chk"><b>✓</b> ผ้าดีตรงปก</div>
+        </div>
+        <div id="s5-cta" class="cta-pill">👇 กดดูรายละเอียดที่ตะกร้าได้เลย</div>
+      </div>
+
+      <div id="film-burn"></div>
+    </div>
+
+    <!-- LOCKED UNIFIED BOX-FREE FLOATING KINETIC SUBTITLES (bottom: 355px) -->
+    <div id="sub-wrap"><div id="sub-line"></div></div>
+  </div>
+</div>
+
+<script>
+const DURATION = 28.805;
+const T1 = 3.780;
+const T2 = 9.300;
+const T3 = 12.140;
+const T4 = 16.200;
+const T5 = 20.400;
+const T6 = 23.880;
+
+
+const SUBS = [{"start": 0.0, "end": 1.89, "text": "กางเกงคาร์โก้ ทรงเกาหลี", "tokens": [{"w": "กางเกงคาร์โก้", "s": 0.0, "e": 1.117, "a": false}, {"w": "ทรงเกาหลี", "s": 1.117, "e": 1.89, "a": true}]}, {"start": 1.89, "end": 3.78, "text": "ซื้อ 1 แถม 1 ได้ไปเลย 2 ตัว!", "tokens": [{"w": "ซื้อ", "s": 1.89, "e": 2.234, "a": true}, {"w": "1", "s": 2.234, "e": 2.32, "a": true}, {"w": "แถม", "s": 2.32, "e": 2.578, "a": true}, {"w": "1", "s": 2.578, "e": 2.664, "a": true}, {"w": "ได้ไปเลย", "s": 2.664, "e": 3.351, "a": false}, {"w": "2", "s": 3.351, "e": 3.437, "a": true}, {"w": "ตัว!", "s": 3.437, "e": 3.78, "a": false}]}, {"start": 3.78, "end": 6.764, "text": "มีครบ 3 สีฮิต ดำ เขียวขี้ม้า", "tokens": [{"w": "มีครบ", "s": 3.78, "e": 4.402, "a": false}, {"w": "3", "s": 4.402, "e": 4.526, "a": true}, {"w": "สีฮิต", "s": 4.526, "e": 5.148, "a": false}, {"w": "ดำ", "s": 5.148, "e": 5.397, "a": false}, {"w": "เขียวขี้ม้า", "s": 5.397, "e": 6.764, "a": true}]}, {"start": 6.764, "end": 9.25, "text": "และเทาเข้ม ผ้าดีตรงปก", "tokens": [{"w": "และเทาเข้ม", "s": 6.764, "e": 8.007, "a": true}, {"w": "ผ้าดีตรงปก", "s": 8.007, "e": 9.25, "a": true}]}, {"start": 9.3, "end": 10.944, "text": "เอวยางยืด พร้อมเชือกรูด", "tokens": [{"w": "เอวยางยืด", "s": 9.3, "e": 9.973, "a": true}, {"w": "พร้อมเชือกรูด", "s": 9.973, "e": 10.944, "a": true}]}, {"start": 10.944, "end": 12.14, "text": "ใส่สบาย ไม่อึดอัด", "tokens": [{"w": "ใส่สบาย", "s": 10.944, "e": 11.467, "a": false}, {"w": "ไม่อึดอัด", "s": 11.467, "e": 12.14, "a": false}]}, {"start": 12.14, "end": 13.866, "text": "มีกระเป๋า หลายช่อง", "tokens": [{"w": "มีกระเป๋า", "s": 12.14, "e": 13.054, "a": true}, {"w": "หลายช่อง", "s": 13.054, "e": 13.866, "a": false}]}, {"start": 13.866, "end": 16.2, "text": "ทั้งช่องซิป และฝาปิดใหญ่", "tokens": [{"w": "ทั้งช่องซิป", "s": 13.866, "e": 14.982, "a": false}, {"w": "และฝาปิดใหญ่", "s": 14.982, "e": 16.2, "a": false}]}, {"start": 16.2, "end": 17.676, "text": "ปลายขาจั๊ม ยางยืด", "tokens": [{"w": "ปลายขาจั๊ม", "s": 16.2, "e": 17.122, "a": true}, {"w": "ยางยืด", "s": 17.122, "e": 17.676, "a": false}]}, {"start": 17.676, "end": 20.35, "text": "ใส่คู่ผ้าใบ ขึ้นทรงเกาหลีทันที", "tokens": [{"w": "ใส่คู่ผ้าใบ", "s": 17.676, "e": 18.69, "a": false}, {"w": "ขึ้นทรงเกาหลีทันที", "s": 18.69, "e": 20.35, "a": true}]}, {"start": 20.4, "end": 22.766, "text": "ไซส์ใหญ่จัดเต็ม เอ็ม ถึง ห้าเอ็กซ์แอล", "tokens": [{"w": "ไซส์ใหญ่จัดเต็ม", "s": 20.4, "e": 21.444, "a": true}, {"w": "เอ็ม", "s": 21.444, "e": 21.722, "a": true}, {"w": "ถึง", "s": 21.722, "e": 21.931, "a": false}, {"w": "ห้าเอ็กซ์แอล", "s": 21.931, "e": 22.766, "a": true}]}, {"start": 22.766, "end": 23.88, "text": "ใส่ได้ครบ ทุกหุ่น", "tokens": [{"w": "ใส่ได้ครบ", "s": 22.766, "e": 23.393, "a": false}, {"w": "ทุกหุ่น", "s": 23.393, "e": 23.88, "a": false}]}, {"start": 23.88, "end": 25.013, "text": "โปรซื้อ 1 แถม 1 สุดคุ้ม", "tokens": [{"w": "โปรซื้อ", "s": 23.88, "e": 24.297, "a": true}, {"w": "1", "s": 24.297, "e": 24.357, "a": true}, {"w": "แถม", "s": 24.357, "e": 24.536, "a": true}, {"w": "1", "s": 24.536, "e": 24.596, "a": true}, {"w": "สุดคุ้ม", "s": 24.596, "e": 25.013, "a": true}]}, {"start": 25.013, "end": 26.98, "text": "กดดูรายละเอียด ที่ตะกร้าได้เลยครับ", "tokens": [{"w": "กดดูรายละเอียด", "s": 25.013, "e": 25.847, "a": false}, {"w": "ที่ตะกร้าได้เลยครับ", "s": 25.847, "e": 26.98, "a": true}]}];
+const subLineEl = document.getElementById("sub-line");
+function renderStandardSubtitles(t) {
+  if (!subLineEl) return;
+  let active = null;
+  for (let i = 0; i < SUBS.length; i++) {
+    if (t >= SUBS[i].start - 0.03 && t <= SUBS[i].end + 0.12) {
+      active = SUBS[i];
+      break;
+    }
+  }
+  if (!active) { subLineEl.innerHTML = ""; return; }
+  let html = "";
+  for (let j = 0; j < active.tokens.length; j++) {
+    const tk = active.tokens[j];
+    const on = t >= tk.s - 0.02 ? " on" : "";
+    const acc = tk.a ? " acc" : "";
+    html += '<span class="sub-tok' + on + acc + '">' + tk.w + '</span>';
+  }
+  subLineEl.innerHTML = html;
+}
+
+
+const tl = gsap.timeline({ paused: true });
+
+function flashBurn(atTime) {
+  tl.fromTo("#film-burn", { opacity: 0 }, { opacity: 0.48, duration: 0.14, ease: "power2.out", immediateRender: false }, Math.max(0, atTime - 0.08));
+  tl.to("#film-burn", { opacity: 0, duration: 0.24, ease: "power2.in" }, atTime + 0.06);
+}
+
+// === SCENE 1: HOOK (0 -> T1) ===
+tl.set("#scene-1", { autoAlpha: 1 }, 0);
+tl.fromTo("#s1-model", { x: -160, opacity: 0, rotation: -8 }, { x: 0, opacity: 1, rotation: -2.5, duration: 0.55, ease: "back.out(1.2)" }, 0.05);
+tl.fromTo("#s1-black", { x: 180, opacity: 0, scale: 0.9 }, { x: 0, opacity: 1, scale: 1.0, duration: 0.55, ease: "power3.out" }, 0.15);
+tl.fromTo("#s1-promo", { scale: 1.9, opacity: 0, rotation: 10 }, { scale: 1.0, opacity: 1, rotation: 3, duration: 0.42, ease: "back.out(1.6)" }, 0.95);
+tl.to("#s1-promo", { scale: 1.06, duration: 0.22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.45);
+tl.fromTo("#s1-chips .h-chip", { y: 45, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.14, duration: 0.35, ease: "power2.out" }, 1.35);
+tl.to("#s1-black", { y: -14, duration: Math.max(0.5, T1 - 0.8), ease: "sine.inOut" }, 0.7);
+tl.set("#scene-1", { autoAlpha: 0 }, T1);
+flashBurn(T1);
+
+// === SCENE 2: 3-COLOR LINEUP (T1 -> T2) ===
+tl.set("#scene-2", { autoAlpha: 1 }, T1);
+tl.fromTo("#s2-head", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, T1 + 0.05);
+tl.fromTo("#s2-lineup", { scale: 0.84, y: 80, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.1)", immediateRender: false }, T1 + 0.10);
+tl.to("#s2-lineup", { scale: 1.06, duration: Math.max(0.5, T2 - T1 - 0.7), ease: "none" }, T1 + 0.65);
+tl.fromTo(".swatch-card", { y: 45, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 0.32, ease: "power2.out", immediateRender: false }, T1 + 0.35);
+const s2Span = Math.max(1.5, T2 - T1 - 0.7);
+tl.to("#sw-0", { borderColor: "#FACC15", scale: 1.07, duration: 0.22 }, T1 + 0.55);
+tl.to("#sw-0", { borderColor: "rgba(148,163,184,0.45)", scale: 1.0, duration: 0.2 }, T1 + 0.55 + s2Span * 0.33);
+tl.to("#sw-1", { borderColor: "#FACC15", scale: 1.07, duration: 0.22 }, T1 + 0.55 + s2Span * 0.33);
+tl.to("#sw-1", { borderColor: "rgba(148,163,184,0.45)", scale: 1.0, duration: 0.2 }, T1 + 0.55 + s2Span * 0.66);
+tl.to("#sw-2", { borderColor: "#FACC15", scale: 1.07, duration: 0.22 }, T1 + 0.55 + s2Span * 0.66);
+tl.set("#scene-2", { autoAlpha: 0 }, T2);
+flashBurn(T2);
+
+// === SCENE 3: X-RAY TECHNICAL FEATURE BREAKDOWN (T2 -> T5) ===
+tl.set("#scene-3", { autoAlpha: 1 }, T2);
+tl.fromTo("#s3-bar", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, immediateRender: false }, T2 + 0.04);
+tl.fromTo("#s3-pants", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, T2 + 0.06);
+tl.fromTo("#xray-scan", { autoAlpha: 0.9, y: 0 }, { autoAlpha: 0, y: 1000, duration: 1.15, ease: "power1.inOut", immediateRender: false }, T2 + 0.15);
+
+// Feature 1: Waist + Drawstring (T2 -> T3)
+tl.to("#svg-p1", { opacity: 1, duration: 0.2 }, T2 + 0.25);
+tl.to("#path-p1", { attr: { "stroke-dashoffset": 0 }, duration: 0.55, ease: "power2.out" }, T2 + 0.28);
+tl.fromTo("#loupe-1", { autoAlpha: 0, x: 90, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.45, ease: "back.out(1.2)", immediateRender: false }, T2 + 0.35);
+tl.to("#loupe-1", { autoAlpha: 0, y: -30, duration: 0.25 }, T3 - 0.18);
+tl.to("#svg-p1", { opacity: 0.22, duration: 0.25 }, T3 - 0.18);
+
+// Feature 2: Cargo Flap + Zip Pockets (T3 -> T4)
+tl.to("#svg-p2", { opacity: 1, duration: 0.2 }, T3 + 0.08);
+tl.to("#path-p2", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, T3 + 0.10);
+tl.fromTo("#loupe-2", { autoAlpha: 0, x: 90, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.45, ease: "back.out(1.2)", immediateRender: false }, T3 + 0.16);
+tl.to("#s3-pants", { scale: 1.04, duration: 0.4, ease: "power2.out" }, T3 + 0.1);
+tl.to("#loupe-2", { autoAlpha: 0, y: -30, duration: 0.25 }, T4 - 0.18);
+tl.to("#svg-p2", { opacity: 0.22, duration: 0.25 }, T4 - 0.18);
+
+// Feature 3: Elastic Jogger Cuff (T4 -> T5)
+tl.to("#svg-p3", { opacity: 1, duration: 0.2 }, T4 + 0.08);
+tl.to("#path-p3", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, T4 + 0.10);
+tl.fromTo("#loupe-3", { autoAlpha: 0, x: 90, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.45, ease: "back.out(1.2)", immediateRender: false }, T4 + 0.16);
+tl.to("#s3-pants", { scale: 1.0, y: -25, duration: 0.45, ease: "power2.out" }, T4 + 0.1);
+tl.set("#scene-3", { autoAlpha: 0 }, T5);
+flashBurn(T5);
+
+// === SCENE 4: SIZE SPECTRUM M -> 5XL + FIT CHECK (T5 -> T6) ===
+tl.set("#scene-4", { autoAlpha: 1 }, T5);
+tl.fromTo("#s4-banner", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, T5 + 0.05);
+tl.to("#sz-bar", { width: "100%", duration: 1.35, ease: "power2.out" }, T5 + 0.25);
+for (let k = 0; k < 7; k++) {
+  tl.to("#sz-" + k, { backgroundColor: "#FACC15", borderColor: "#FFFDF8", color: "#0F172A", scale: 1.08, duration: 0.18 }, T5 + 0.25 + k * 0.18);
+}
+tl.fromTo("#s4-split .fit-model-frame", { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power3.out", immediateRender: false }, T5 + 0.35);
+tl.fromTo("#s4-split .fit-point-card", { x: 90, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.18, duration: 0.38, ease: "power2.out", immediateRender: false }, T5 + 0.45);
+tl.set("#scene-4", { autoAlpha: 0 }, T6);
+flashBurn(T6);
+
+// === SCENE 5: 1+1 HERO FINALE + CLEAN CTA (T6 -> DURATION) ===
+tl.set("#scene-5", { autoAlpha: 1 }, T6);
+tl.fromTo("#s5-head", { scale: 1.35, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, T6 + 0.04);
+tl.fromTo(".hero-pants-right", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, T6 + 0.12);
+tl.fromTo(".hero-pants-left", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, T6 + 0.18);
+tl.fromTo("#s5-checks .hero-chk", { y: 36, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 0.32, immediateRender: false }, T6 + 0.55);
+tl.fromTo("#s5-cta", { scale: 0.8, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, T6 + 0.85);
+tl.to("#s5-cta", { scale: 1.05, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, T6 + 1.3);
+
+// Deterministic Subtitle + Dynamic Feature Heading + DOM Scene Culling (3x faster Chromium capture!)
+const s3HeadingEl = document.getElementById("s3-heading");
+const scEls = [
+  document.getElementById("scene-1"),
+  document.getElementById("scene-2"),
+  document.getElementById("scene-3"),
+  document.getElementById("scene-4"),
+  document.getElementById("scene-5"),
+];
+const syncState = { p: 0 };
+
+function renderOverlay(t) {
+  const activeIdx = (t < T1) ? 0 : (t < T2) ? 1 : (t < T5) ? 2 : (t < T6) ? 3 : 4;
+  for (let i = 0; i < scEls.length; i++) {
+    if (scEls[i]) scEls[i].style.display = (i === activeIdx) ? "block" : "none";
+  }
+  if (s3HeadingEl) {
+    if (t < T3) s3HeadingEl.textContent = "1. เอวยางยืด + เชือกรูด";
+    else if (t < T4) s3HeadingEl.textContent = "2. กระเป๋าหลายช่อง + ฝาปิดใหญ่";
+    else s3HeadingEl.textContent = "3. ปลายขาจั๊มทรงเกาหลี";
+  }
+  renderStandardSubtitles(t);
+}
+
+tl.to(syncState, { p: 1, duration: DURATION, ease: "none", onUpdate: () => renderOverlay(tl.time()) }, 0);
+renderOverlay(0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
