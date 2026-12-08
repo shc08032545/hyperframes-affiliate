@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "default_character_id": "CHAR-HOST-01",
+  "characters": {
+    "CHAR-HOST-01": {
+      "id": "CHAR-HOST-01",
+      "name_th": "นนท์",
+      "name_en": "Non",
+      "role": "Primary Thai Lifestyle, Fashion, Gadget & Home Product Presenter",
+      "gender": "male",
+      "age_range": "26-28",
+      "voice_lock": {
+        "engine": "gemini-3.8-flash-tts",
+        "api_version": "v1beta",
+        "voice": "Puck",
+        "temperature": 1.0,
+        "tempo": 1.0,
+        "tone": "friendly, genuine, crisp Thai everyday reviewer (เพื่อนแนะนำของดี ตรงปก ไม่ตะโกน)"
+      },
+      "appearance_lock": "Fictional 27-year-old Thai young man named Non, handsome approachable everyday charm, clean modern short textured black Korean-Thai hairstyle, natural warm medium-tan Thai skin, athletic-average build (176cm), clean neat eyebrows, expressive friendly eyes, silver minimalist wristwatch.",
+      "default_wardrobe": "Clean minimalist fitted crisp white crew-neck cotton t-shirt, dark neutral slim trousers (replaced by product when reviewing clothing), clean white minimalist sneakers, silver wristwatch.",
+      "reference_sheet": "characters/host_01_non/char_sheet_16x9.jpg",
+      "demo_product_shot": "characters/host_01_non/demo_zenox_cargo_9x16.jpg",
+      "continuity_negative": "Not based on any real person or celebrity. No face change, no hairstyle change, no age change, no extra logos or invented text on product."
+    }
+  }
+}

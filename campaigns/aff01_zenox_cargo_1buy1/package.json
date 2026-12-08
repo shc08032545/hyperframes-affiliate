@@ -1,0 +1,8 @@
+{
+  "name": "ep20-kraburi-river-arsenic",
+  "version": "12.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "^3.12.5"
+  }
+}
